@@ -318,3 +318,9 @@ C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\obj\Debug\net8
 C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\obj\Debug\net8.0\HRMS.genruntimeconfig.cache
 C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\obj\Debug\net8.0\ref\HRMS.dll
 C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\bin\Debug\net8.0\Microsoft.AspNetCore.OData.dll
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\bin\Debug\net8.0\Microsoft.OData.Core.dll
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\bin\Debug\net8.0\Microsoft.OData.Edm.dll
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\bin\Debug\net8.0\Microsoft.OData.ModelBuilder.dll
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\bin\Debug\net8.0\Microsoft.Spatial.dll
+C:\Users\ttrrang\Pictures\AnyDesk\human-management-system-be\HRMS\obj\Debug\net8.0\HRMS.sourcelink.json
