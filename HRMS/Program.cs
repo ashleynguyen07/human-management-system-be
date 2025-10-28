@@ -2,6 +2,7 @@ using HRMS.DTOs;
 using HRMS.Model1s;
 using HRMS.Repositories;
 using HRMS.Services;
+using HRMS.Services.Mappers;
 using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OData.ModelBuilder;
@@ -32,8 +33,10 @@ builder.Services.AddDbContext<HrmsContext>(opt =>
 // Register Repositories
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IRequestRecruitmentRepository, RequestRecruitmentRepository>();
 
 // Register Services
+builder.Services.AddScoped<IRecruitmentRequestService, RecruitmentRequestService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddCors(options =>
@@ -43,6 +46,10 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+
+// Mappers
+builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

@@ -161,9 +161,6 @@ public partial class HrmsContext : DbContext
             entity.Property(e => e.Level).HasMaxLength(50);
             entity.Property(e => e.Position).HasMaxLength(100);
             entity.Property(e => e.Skills).HasMaxLength(255);
-            entity.Property(e => e.Status)
-                .HasMaxLength(20)
-                .HasDefaultValue("Draft");
             entity.Property(e => e.Title).HasMaxLength(100);
             entity.Property(e => e.TrackingProgressStatus).HasMaxLength(50);
             entity.Property(e => e.UpdatedAt).HasColumnType("datetime");
