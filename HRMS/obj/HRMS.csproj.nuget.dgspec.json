@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ttrrang\\Pictures\\AnyDesk\\human-management-system-be\\HRMS\\HRMS.csproj": {}
+    "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ttrrang\\Pictures\\AnyDesk\\human-management-system-be\\HRMS\\HRMS.csproj": {
+    "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ttrrang\\Pictures\\AnyDesk\\human-management-system-be\\HRMS\\HRMS.csproj",
+        "projectUniqueName": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj",
         "projectName": "HRMS",
-        "projectPath": "C:\\Users\\ttrrang\\Pictures\\AnyDesk\\human-management-system-be\\HRMS\\HRMS.csproj",
-        "packagesPath": "C:\\Users\\ttrrang\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ttrrang\\Pictures\\AnyDesk\\human-management-system-be\\HRMS\\obj\\",
+        "projectPath": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ttrrang\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -50,6 +51,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
               "version": "[8.0.12, )"
@@ -104,7 +109,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,4 +1,4 @@
-using HRMS.DTOs;
+﻿using HRMS.DTOs;
 using HRMS.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
@@ -18,9 +18,77 @@ public class EmployeeController : ControllerBase
         _logger = logger;
     }
 
+    // --- BƯỚC 4: THÊM PHƯƠNG THỨC [HttpPut] NÀY ---
+    /// <summary>
+    /// Update employee information (UC-13)
+    /// </summary>
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateEmployee(int id, [FromBody] UpdateEmployeeDto updateDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        try
+        {
+            var updatedEmployee = await _employeeService.UpdateEmployeeAsync(id, updateDto);
+
+            if (updatedEmployee == null)
+            {
+                _logger.LogWarning("Employee with ID {Id} not found for update.", id);
+                return NotFound(new { message = $"Employee with ID {id} not found." });
+            }
+
+            // Trả về 200 OK (hoặc 204 NoContent nếu không trả về body)
+            return Ok(updatedEmployee);
+        }
+        catch (Exception ex)
+        {
+            // Xử lý lỗi trùng lặp (ví dụ: đổi email sang email đã tồn tại)
+            if (ex.InnerException != null && ex.InnerException.Message.Contains("duplicate key"))
+            {
+                _logger.LogWarning(ex, "Duplicate key error while updating employee {Id}.", id);
+                return Conflict(new { message = "Email already exists." });
+            }
+
+            _logger.LogError(ex, "Error occurred while updating employee {Id}", id);
+            return StatusCode(500, new { message = "An error occurred while processing your request." });
+        }
+    }
+
+
+    /// <summary>
+    /// Create a new employee (UC-12)
+    /// </summary>
+    [HttpPost]
+    public async Task<ActionResult<EmployeeDto>> CreateEmployee([FromBody] CreateEmployeeDto createDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        try
+        {
+            var newEmployee = await _employeeService.CreateEmployeeAsync(createDto);
+            return CreatedAtAction(nameof(GetEmployeeById), new { id = newEmployee.Id }, newEmployee);
+        }
+        catch (Exception ex)
+        {
+            if (ex.InnerException != null && ex.InnerException.Message.Contains("duplicate key"))
+            {
+                _logger.LogWarning(ex, "Duplicate key error while creating employee.");
+                return Conflict(new { message = "Username or Email already exists." });
+            }
+
+            _logger.LogError(ex, "Error occurred while creating a new employee");
+            return StatusCode(500, new { message = "An error occurred while processing your request." });
+        }
+    }
+
     /// <summary>
     /// Get all employees with OData support
-    /// Supports: $filter, $orderby, $top, $skip, $count, $select
     /// </summary>
     [HttpGet]
     [EnableQuery(MaxTop = 100, AllowedQueryOptions = AllowedQueryOptions.All)]
@@ -39,7 +107,7 @@ public class EmployeeController : ControllerBase
     }
 
     /// <summary>
-    /// Get employee by ID
+    /// Get employee by ID (UC-11)
     /// </summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<EmployeeDto>> GetEmployeeById(int id)
@@ -61,8 +129,7 @@ public class EmployeeController : ControllerBase
     }
 
     /// <summary>
-    /// Get employees by department ID with OData support
-    /// Supports: $filter, $orderby, $top, $skip, $count, $select
+    /// Get employees by department ID
     /// </summary>
     [HttpGet("department/{departmentId}")]
     [EnableQuery(MaxTop = 100, AllowedQueryOptions = AllowedQueryOptions.All)]
@@ -80,4 +147,3 @@ public class EmployeeController : ControllerBase
         }
     }
 }
-
