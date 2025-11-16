@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using HRMS.Enums;
 
 namespace HRMS.Model1s;
 
@@ -20,10 +21,8 @@ public partial class RecruitmentRequest
     public string? Experience { get; set; }
 
     public int? DepartmentId { get; set; }
-
-    public string? Status { get; set; }
-
-    public string? TrackingProgressStatus { get; set; }
+    
+    public TrackingProgressStatus? TrackingProgressStatus { get; set; }
 
     public DateTime? CreatedAt { get; set; }
 

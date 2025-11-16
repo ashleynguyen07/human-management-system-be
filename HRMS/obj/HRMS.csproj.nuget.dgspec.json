@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj": {}
+    "D:\\PRN232\\project\\human-management-system-be\\HRMS\\HRMS.csproj": {}
   },
   "projects": {
-    "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj": {
+    "D:\\PRN232\\project\\human-management-system-be\\HRMS\\HRMS.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj",
+        "projectUniqueName": "D:\\PRN232\\project\\human-management-system-be\\HRMS\\HRMS.csproj",
         "projectName": "HRMS",
-        "projectPath": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\HRMS.csproj",
-        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "D:\\PRN232-project kì\\human-management-system-be\\HRMS\\obj\\",
+        "projectPath": "D:\\PRN232\\project\\human-management-system-be\\HRMS\\HRMS.csproj",
+        "packagesPath": "C:\\Users\\PC\\.nuget\\packages\\",
+        "outputPath": "D:\\PRN232\\project\\human-management-system-be\\HRMS\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -51,6 +51,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
+              "target": "Package",
+              "version": "[8.1.1, )"
+            },
             "BCrypt.Net-Next": {
               "target": "Package",
               "version": "[4.0.3, )"
