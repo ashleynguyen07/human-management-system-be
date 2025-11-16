@@ -10,21 +10,17 @@ namespace HRMS.Services;
     public class RecruitmentRequestService(IRequestRecruitmentRepository repository, IMapper mapper)
     : IRecruitmentRequestService
 {
-        public RecruitmentRequestService(IRecruitmentRequestRepository repository)
-        {
-            _repository = repository;
-        }
-
+    
         public async Task<IEnumerable<RecruitmentRequestDto>> GetAllRequestsAsync()
         {
-            var requests = await _repository.GetAllAsync();
+            var requests = await repository.GetAllAsync();
             // Dùng LINQ .Select() để biến đổi (map)
             return requests.Select(MapToDto);
         }
 
         public async Task<RecruitmentRequestDto?> GetRequestByIdAsync(int id)
         {
-            var request = await _repository.GetByIdAsync(id);
+            var request = await repository.GetByIdAsync(id);
             if (request == null)
             {
                 return null;
@@ -47,7 +43,7 @@ namespace HRMS.Services;
                 DepartmentId = request.DepartmentId,
                 // Lấy tên Department từ đối tượng Department đã được Include
                 DepartmentName = request.Department?.Name,
-                Status = request.Status,
+                Status = request.Status.Value,
                 TrackingProgressStatus = request.TrackingProgressStatus,
                 CreatedAt = request.CreatedAt
             };

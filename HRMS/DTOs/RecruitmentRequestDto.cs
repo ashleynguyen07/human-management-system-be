@@ -5,6 +5,17 @@ namespace HRMS.DTOs;
 
 public class RecruitmentRequestDto
 {
+    public int? Id { get; set; }
+
+
+
+    public int? NumberOfPositions { get; set; }
+
+    public int? DepartmentId { get; set; }
+    public string? DepartmentName { get; set; }
+    
+    public TrackingProgressStatus? TrackingProgressStatus { get; set; }
+    public DateTime? CreatedAt { get; set; }
     [Required(ErrorMessage = "Recruitment request title is required")]
     [StringLength(255, ErrorMessage = "Recruitment request title cannot be longer than 255 characters")]
     public string Title { get; set; } = string.Empty;

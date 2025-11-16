@@ -19,6 +19,7 @@ public partial class RecruitmentRequest
     public string? Skills { get; set; }
 
     public string? Experience { get; set; }
+    public RecruitmentRequestStatus? Status { get; set; }
 
     public int? DepartmentId { get; set; }
     
