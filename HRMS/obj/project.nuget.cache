@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "NgtsrzfDsYA=",
+  "dgSpecHash": "f88YwW0cvp8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\my.nguyen2\\Documents\\dotnet\\final-project\\human-management-system-be\\HRMS\\HRMS.csproj",
+  "projectFilePath": "c:\\Users\\my.nguyen2\\Documents\\dotnet\\final-project\\human-management-system-be\\HRMS\\HRMS.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\my.nguyen2\\.nuget\\packages\\automapper\\10.1.1\\automapper.10.1.1.nupkg.sha512",
     "C:\\Users\\my.nguyen2\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\8.1.1\\automapper.extensions.microsoft.dependencyinjection.8.1.1.nupkg.sha512",

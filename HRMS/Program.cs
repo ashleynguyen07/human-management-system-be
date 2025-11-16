@@ -34,11 +34,15 @@ builder.Services.AddDbContext<HrmsContext>(opt =>
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IRequestRecruitmentRepository, RequestRecruitmentRepository>();
+// Recruitment plan repository
+builder.Services.AddScoped<IRecruitmentPlanRepository, RecruitmentPlanRepository>();
 
 // Register Services
 builder.Services.AddScoped<IRecruitmentRequestService, RecruitmentRequestService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+// Recruitment plan service
+builder.Services.AddScoped<IRecruitmentPlanService, RecruitmentPlanService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
